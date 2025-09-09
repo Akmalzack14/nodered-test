@@ -1,0 +1,11 @@
+image: node:18
+
+tasks:
+  - init: |
+      npm install -g --unsafe-perm node-red
+    command: |
+      node-red -u /workspace/.node-red -p 1880
+
+ports:
+  - port: 1880
+    onOpen: open-preview
